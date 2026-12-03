@@ -3,23 +3,23 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./curb-preview.module.css";
+import Screenshot from "./PhoneScreenshot";
+import ThemeShowcase from "./ThemeShowcase";
 
 const store = "https://apps.apple.com/us/app/curb-your-garage-digitized/id6763365112";
 const chapters = [
-  { label: "The overview", title: "A home for every mile.", text: "From your daily driver to your weekend favorite. Keep vehicle details, running costs, and maintenance together, in one place.", image: "detail", alt: "Curb vehicle overview with vehicle details and maintenance information" },
-  { label: "The details", title: "Every stop has a story.", text: "Fuel, charging, and service entries, with the details that matter. See where it happened and keep a clear picture of your vehicle’s care.", image: "service", alt: "Curb service entry details" },
-  { label: "The history", title: "Less searching. More knowing.", text: "A month or a year ago—it’s all within reach. Browse your history by month or search for the entry you need.", image: "fuelhistory", alt: "Curb fuel history organized by month" },
-  { label: "What’s next", title: "Stay one turn ahead.", text: "An oil change. A tire rotation. One less thing to remember. Set maintenance reminders by date or mileage and let Curb keep watch.", image: "reminders", alt: "Curb maintenance reminder notification" },
+  { label: "The overview", title: "A home for every mile.", text: "From your daily driver to your weekend favorite. Keep vehicle details, running costs, and maintenance together, in one place.", image: "02-vehicle-overview", alt: "Curb vehicle overview with vehicle details and maintenance information" },
+  { label: "The details", title: "Get to know every mile.", text: "See how your vehicle’s efficiency changes over time. Explore your fuel and charging history to understand how it’s performing.", image: "03-efficiency", alt: "Curb efficiency statistics and trend chart" },
+  { label: "The history", title: "Less searching. More knowing.", text: "A month or a year ago—it’s all within reach. Browse your history by month or search for the entry you need.", image: "05-fuel-history", alt: "Curb fuel history organized by month" },
+  { label: "What’s next", title: "Stay one turn ahead.", text: "An oil change. A tire rotation. One less thing to remember. Set maintenance reminders by date or mileage and let Curb keep watch.", image: "08-reminder-detail", alt: "Curb oil change reminder with date and mileage schedule" },
 ];
 
-function Screenshot({ name, alt, mode, className = "", priority = false }: { name: string; alt: string; mode: "light" | "dark"; className?: string; priority?: boolean }) {
-  return <Image src={`/screenshots/${name}-${mode}.png`} alt={alt} width={1470} height={3000} className={className} priority={priority} sizes="(max-width: 700px) 48vw, 28vw" />;
-}
 
 export default function CurbPreview() {
   const [mode, setMode] = useState<"light" | "dark">("light");
   const [progress, setProgress] = useState(0);
   const tour = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const active = Math.min(chapters.length - 1, Math.floor(progress + 0.5));
 
@@ -44,7 +44,7 @@ export default function CurbPreview() {
       frame = 0;
       if (!tour.current) return;
       const bounds = tour.current.getBoundingClientRect();
-      const distance = bounds.height - window.innerHeight;
+      const distance = bounds.height - (stage.current?.offsetHeight ?? window.innerHeight);
       setProgress(Math.max(0, Math.min(chapters.length - 1, (-bounds.top / Math.max(1, distance)) * (chapters.length - 1))));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
@@ -56,12 +56,12 @@ export default function CurbPreview() {
 
   function goToChapter(index: number) {
     if (!tour.current) return;
-    if (reducedMotion || window.matchMedia("(max-width: 700px), (max-height: 620px)").matches) {
+    if (reducedMotion || window.matchMedia("(min-width: 701px) and (max-height: 620px)").matches) {
       document.getElementById(`curb-chapter-${index}`)?.scrollIntoView({ behavior: "auto", block: "center" });
       return;
     }
     const top = window.scrollY + tour.current.getBoundingClientRect().top;
-    window.scrollTo({ top: top + ((tour.current.offsetHeight - window.innerHeight) * index) / (chapters.length - 1), behavior: "smooth" });
+    window.scrollTo({ top: top + ((tour.current.offsetHeight - (stage.current?.offsetHeight ?? window.innerHeight)) * index) / (chapters.length - 1), behavior: "smooth" });
   }
 
   return (
@@ -80,17 +80,17 @@ export default function CurbPreview() {
           <p className={styles.platforms}>iPhone · iPad · Mac · Apple Watch</p>
         </div>
         <div className={styles.heroVisual}>
-          <Screenshot name="home-screen" alt="Curb garage showing your vehicles" mode={mode} className={styles.heroPhoneBack} priority />
-          <Screenshot name="detail" alt="Curb vehicle details overview" mode={mode} className={styles.heroPhoneFront} priority />
+          <Screenshot name="01-garage" alt="Curb garage showing your vehicles" mode={mode} className={styles.heroPhoneBack} priority />
+          <Screenshot name="02-vehicle-overview" alt="Curb vehicle details overview" mode={mode} className={styles.heroPhoneFront} priority />
         </div>
       </section>
 
       <section id="features" ref={tour} className={styles.tour} aria-label="Explore Curb features">
-        <div className={styles.stage}>
+        <div ref={stage} className={styles.stage}>
           <div className={styles.slides}>
             {chapters.map((chapter, index) => {
               const distance = Math.abs(progress - index);
-              const opacity = reducedMotion ? 1 : Math.max(0, Math.min(1, (0.72 - distance) / 0.32));
+              const opacity = reducedMotion ? 1 : Math.max(0, Math.min(1, (0.5 - distance) / 0.16));
               return <article id={`curb-chapter-${index}`} key={chapter.image} className={styles.slide} data-active={active === index} style={{ "--slide-opacity": opacity } as React.CSSProperties}>
                 <div className={styles.chapterCopy}><h2>{chapter.title}</h2><p>{chapter.text}</p></div>
                 <div className={styles.chapterVisual}><Screenshot name={chapter.image} alt={chapter.alt} mode={mode} className={styles.chapterPhone} /></div>
@@ -102,6 +102,7 @@ export default function CurbPreview() {
       </section>
 
       <section className={styles.everywhere}><div><h2>One garage.<br /><em>Everywhere you are.</em></h2><p>Native on iPhone, iPad, Mac, and Apple Watch. Your garage stays in sync through your own iCloud account.</p></div><Image src={`/screenshots/hero-multiplatform-${mode}.png`} alt="Curb on iPhone, iPad, Mac, and Apple Watch" width={3200} height={2000} sizes="(max-width: 700px) 90vw, 65vw" /></section>
+      <ThemeShowcase mode={mode} />
       <section className={styles.closing}><h2>Your garage.<br /><em>Your business.</em></h2><p>No ads. No tracking. Your data syncs through your personal iCloud account. A useful app, with your privacy built in.</p><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Find your Curb <span aria-hidden="true">↗</span></a><a href="/curb/privacy" className={styles.privacyLink}>Read our privacy policy ↗</a></section>
       <footer className={styles.footer}><a href="/">© 2026 Carson Smith</a><a href="mailto:support@carsonjs.me">Get in touch ↗</a></footer>
       <details className={styles.credits}><summary>Screenshot photo credits</summary><a href="https://unsplash.com/photos/silver-mercedes-benz-coupe-on-road-during-daytime-dlqYkIlDa3k">Porsche — Martin Katler</a><a href="https://unsplash.com/photos/a-blue-and-white-motorcycle-parked-in-a-parking-lot-hrW7-73lL0Y">Suzuki — Faiz</a><a href="https://unsplash.com/photos/a-tesla-electric-car-charging-at-a-charging-station-W8IvFdsKsl8">Tesla — Bram Van Oost</a></details>

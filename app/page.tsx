@@ -1,5 +1,6 @@
 "use client";
 
+import Typewriter from "typewriter-effect";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -133,7 +134,27 @@ export default function Home() {
                 color: "var(--text-primary)",
               }}
             >
-              Hi, I&apos;m Carson.
+              Hi, I&apos;m Carson —<br />
+              <span className="typewriter-wrap">
+                <span style={{ color: "#2563EB" }}>
+                  <Typewriter
+                    options={{
+                      strings: [
+                        "a student.",
+                        "a developer.",
+                        "a programmer.",
+                        "an iOS engineer.",
+                        "a builder.",
+                        "a systems thinker.",
+                      ],
+                      autoStart: true,
+                      loop: true,
+                      delay: 80,
+                      deleteSpeed: 40,
+                    }}
+                  />
+                </span>
+              </span>
             </h1>
 
             <p

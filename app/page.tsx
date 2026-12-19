@@ -1,6 +1,5 @@
 "use client";
 
-import Typewriter from "typewriter-effect";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -134,27 +133,7 @@ export default function Home() {
                 color: "var(--text-primary)",
               }}
             >
-              Hi, I&apos;m Carson —<br />
-              <span className="typewriter-wrap">
-                <span style={{ color: "#2563EB" }}>
-                  <Typewriter
-                    options={{
-                      strings: [
-                        "a student.",
-                        "a developer.",
-                        "a programmer.",
-                        "an iOS engineer.",
-                        "a builder.",
-                        "a systems thinker.",
-                      ],
-                      autoStart: true,
-                      loop: true,
-                      delay: 80,
-                      deleteSpeed: 40,
-                    }}
-                  />
-                </span>
-              </span>
+              Hi, I&apos;m Carson.
             </h1>
 
             <p
@@ -167,10 +146,9 @@ export default function Home() {
                 fontWeight: 300,
               }}
             >
-              I build{" "}
-              <span style={{ color: "var(--text-emphasis)", fontWeight: 400 }}>iOS apps</span> and
-              dig into systems-level programming with C and C++. Freshman with a 4.0, focused on
-              making things that actually work well.
+              I&apos;m a computer engineering sophomore at SJSU. I build{" "}
+              <span style={{ color: "var(--text-emphasis)", fontWeight: 400 }}>iOS apps</span>
+              {" "}and like getting into how things work, from software down to circuits.
             </p>
 
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>

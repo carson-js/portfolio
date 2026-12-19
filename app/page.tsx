@@ -167,10 +167,9 @@ export default function Home() {
                 fontWeight: 300,
               }}
             >
-              I build{" "}
-              <span style={{ color: "var(--text-emphasis)", fontWeight: 400 }}>iOS apps</span> and
-              dig into systems-level programming with C and C++. Freshman with a 4.0, focused on
-              making things that actually work well.
+              I&apos;m a computer engineering sophomore at SJSU. I build{" "}
+              <span style={{ color: "var(--text-emphasis)", fontWeight: 400 }}>iOS apps</span>
+              {" "}and like getting into how things work, from software down to circuits.
             </p>
 
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>

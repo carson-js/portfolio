@@ -5,6 +5,7 @@ export const metadata = {
 
 const navLinks = [
   { label: "Features", href: "/curb/#features" },
+  { label: "Support", href: "/curb/support" },
   { label: "Privacy", href: "/curb/privacy" },
   { label: "carsonjs.me", href: "/" },
 ];

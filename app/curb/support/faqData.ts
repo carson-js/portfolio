@@ -66,6 +66,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           "Manual via JSON backup: On your old device, tap ••• → Settings (or press ⌘, on Mac), scroll to Data, and tap Export Data to save a backup file.",
           "Send the saved .json file to your new device (using AirDrop, Files, or iCloud Drive), then open Curb and choose Import History → Curb Backup during setup, or Settings → Data → Import Data.",
         ],
+        note: "JSON backup import restores vehicles and their histories into an empty garage or adds vehicles not yet in your garage. Vehicles already present on the destination device are skipped along with their entries rather than merged or overwritten.",
         keywords: [
           "new iphone",
           "new ipad",
@@ -103,12 +104,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: "export-restore-data",
         question: "How do I export or restore my data?",
         summary:
-          "You can export your entire garage to a portable JSON backup file and restore it anytime without overwriting existing vehicles.",
+          "Export your entire garage to a portable JSON backup file to restore vehicles and their histories into an empty garage, or to import additional vehicles into an existing garage.",
         steps: [
           "To export: Open ••• → Settings (or press ⌘, on Mac), scroll to Data, and tap Export Data. Save the generated curb-backup-YYYY-MM-DD.json file to Files or iCloud Drive.",
           "To restore: Open ••• → Settings → Data → Import Data (or pick Import History → Curb Backup during first-time setup) and choose your .json backup file.",
         ],
-        note: "Backups include vehicles, photos, registration and insurance fields, fuel and charging entries, service history, and service reminders. Importing matches vehicles by ID and merges new vehicles without overwriting ones already in your garage.",
+        note: "Backups include vehicles, photos, registration and insurance fields, fuel and charging entries, service history, and service reminders. Importing skips any vehicle already present in your garage (matched by ID) along with all of its entries—it does not merge missing records into existing vehicles or overwrite them.",
         keywords: [
           "backup",
           "json",

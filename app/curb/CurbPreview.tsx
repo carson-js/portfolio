@@ -2,9 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import heroMultiplatformDark from "@/public/screenshots/hero-multiplatform-dark.png";
+import heroMultiplatformLight from "@/public/screenshots/hero-multiplatform-light.png";
 import styles from "./curb-preview.module.css";
 import Screenshot from "./PhoneScreenshot";
 import ThemeShowcase from "./ThemeShowcase";
+
+const heroMultiplatform = {
+  light: heroMultiplatformLight,
+  dark: heroMultiplatformDark,
+};
 
 const store = "https://apps.apple.com/us/app/curb-your-garage-digitized/id6763365112";
 const chapters = [
@@ -101,7 +108,7 @@ export default function CurbPreview() {
         </div>
       </section>
 
-      <section className={styles.everywhere}><div><h2>One garage.<br /><em>Everywhere you are.</em></h2><p>Native on iPhone, iPad, Mac, and Apple Watch. Your garage stays in sync through your own iCloud account.</p></div><Image src={`/screenshots/hero-multiplatform-${mode}.png`} alt="Curb on iPhone, iPad, Mac, and Apple Watch" width={3200} height={2000} sizes="(max-width: 700px) 90vw, 65vw" /></section>
+      <section className={styles.everywhere}><div><h2>One garage.<br /><em>Everywhere you are.</em></h2><p>Native on iPhone, iPad, Mac, and Apple Watch. Your garage stays in sync through your own iCloud account.</p></div><Image src={heroMultiplatform[mode]} alt="Curb on iPhone, iPad, Mac, and Apple Watch" sizes="(max-width: 700px) 90vw, 65vw" /></section>
       <ThemeShowcase mode={mode} />
       <section className={styles.closing}><h2>Your garage.<br /><em>Your business.</em></h2><p>No ads. No tracking. Your data syncs through your personal iCloud account. A useful app, with your privacy built in.</p><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Find your Curb <span aria-hidden="true">↗</span></a><a href="/curb/privacy" className={styles.privacyLink}>Read our privacy policy ↗</a></section>
       <footer className={styles.footer}><a href="/">© 2026 Carson Smith</a><a href="mailto:support@carsonjs.me">Get in touch ↗</a></footer>

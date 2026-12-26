@@ -301,7 +301,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           "Open system Settings → Apple Intelligence & Siri (or Intelligence & Siri) and make sure Apple Intelligence is turned on and the on-device model has finished downloading.",
           "Return to New Fuel or New Service in Curb and tap the scan button to take a photo or choose one from your library.",
         ],
-        note: "Even when Apple Intelligence isn’t available, Curb still scans receipts using standard on-device Vision OCR and pattern matching—Curb does not upload receipt images for scanning. On Mac, use Attach Receipt to select a saved image file.",
+        note: "Even when Apple Intelligence isn’t available, Curb still scans receipts using standard on-device Vision OCR and pattern matching. Curb does not upload receipt images for scanning. On Mac, use Attach Receipt to select a saved image file.",
         keywords: [
           "ai",
           "apple intelligence",
@@ -342,7 +342,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: "collect-share-data",
         question: "Does Curb collect or share my data?",
         summary:
-          "No. Curb contains no ads, no third-party analytics, no tracking SDKs, and requires no account registration.",
+          "Curb does not collect your garage data on developer-operated servers. It contains no ads, no third-party analytics, no tracking SDKs, and requires no account registration.",
         note: "Location and photo access are optional. Saved vehicle photos and entry locations can sync through your personal iCloud account. Receipt recognition runs on-device; fields you save from a scan become part of your synced garage.",
         links: [{ label: "Read the Privacy Policy", href: "/curb/privacy" }],
         keywords: [

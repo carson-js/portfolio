@@ -77,7 +77,7 @@ export default function Privacy() {
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">How can I manage or delete my data?</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            You can edit or delete individual records and vehicles in Curb, or use Settings → Data → Delete All Vehicles to remove your garage and its associated records. If iCloud sync is active, deletions are intended to sync to your other connected devices. Curb keeps your garage records so your history remains available until you choose to delete them. You can export a backup from Settings → Data, and you can manage Curb's iCloud access in your Apple Account settings. Uninstalling the app alone does not necessarily delete data already stored in iCloud. Copies you export or save separately are yours to manage. If you have questions about removing data, contact support@carsonjs.me.
+            You can edit or delete individual records and vehicles in Curb, or use Settings → Data → Delete All Vehicles to remove your garage and its associated records. If iCloud sync is active, deletions are intended to sync to your other connected devices. Curb keeps your garage records so your history remains available until you choose to delete them. You can export a backup from Settings → Data, and you can manage Curb’s iCloud access in your Apple Account settings. Uninstalling the app alone does not necessarily delete data already stored in iCloud. Copies you export or save separately are yours to manage. If you have questions about removing data, contact support@carsonjs.me.
           </p>
         </div>
 

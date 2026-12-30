@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Privacy Policy — Curb",
-  description: "Privacy policy for the Curb iOS app.",
+  description: "Privacy policy for Curb across Apple platforms.",
 };
 
 const navLinks = [
@@ -40,45 +40,51 @@ export default function Privacy() {
       <div className="max-w-2xl mx-auto px-6 pt-12 pb-32 flex flex-col gap-8">
         <div>
           <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-          <p className="text-sm text-zinc-500">Effective as of April 22, 2026</p>
+          <p className="text-sm text-zinc-500">Last updated December 26, 2026</p>
         </div>
 
         <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-          This privacy policy applies to the Curb app (hereby referred to as "Application") for mobile devices that was created by Carson Smith (hereby referred to as "Service Provider") as a free service. This service is intended for use "AS IS".
+          This privacy policy explains how Curb (the Application), a free vehicle management app developed by Carson Smith (the Service Provider), handles your information across iPhone, iPad, Mac, and Apple Watch.
         </p>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">What information does the Application obtain and how is it used?</h2>
+          <h2 className="text-lg font-semibold">What information does Curb use?</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            The Application allows the user to upload their images and it can collect precise information about the location of the mobile device. Personal data collection, like photos and location, is entirely optional. All data collected stays on device and is not transmitted to any server or third party. Registration is not required to use the Application.
+            Curb stores the garage information you enter or import, including vehicle details, odometer readings, fuel and charging logs, service history, reminders, notes, and optional vehicle photos, registration and insurance details, and entry locations. It uses this information to organize your vehicles, calculate statistics, and provide reminders. Curb does not require a separate account, operate its own data servers, or use your garage data for advertising or tracking.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">Does the Application collect precise real time location information of the device?</h2>
+          <h2 className="text-lg font-semibold">How does Curb use location and photos?</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            This Application allows for you to decide to share precise information about the location of your mobile device for use in application functionality. All location information is stored locally on device and is not transmitted to any server or third party.
+            With your permission, Curb can use your current location while you are adding an entry. You can also enter a location manually or select one on a map. Apple location and Maps services may process location information and search queries to identify nearby places, look up addresses, and display maps. Saved location names and coordinates become part of your garage records and can sync through iCloud. You can turn off Auto-detect Location in Curb or change location access in your device settings.
+          </p>
+          <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Vehicle photos are optional and saved with your vehicle. When you choose to scan a fuel receipt, pump display, or service invoice, Curb recognizes text and extracts fields on your device using Apple’s Vision framework, Apple Intelligence when available, and local parsing. The scanner does not upload receipt images to an AI service. Only the fields you choose to save become part of your garage records and can sync through iCloud.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">Do third parties see and/or have access to information obtained by the Application?</h2>
+          <h2 className="text-lg font-semibold">How does iCloud sync work?</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Since the information the Application collects is kept entirely on device, it is not transmitted to any server or third party. Therefore, no data is shared with third parties.
+            Your garage is stored on your device. When iCloud is available and enabled for Curb, garage records (including saved vehicle photos and entry locations) and supported preferences sync through Apple’s iCloud services using your personal Apple Account. Apple Watch can also exchange garage updates directly with your paired iPhone. Curb does not maintain its own copy of your garage on a developer-operated server. Apple processes information through its services under its own{" "}
+            <a href="https://www.apple.com/legal/privacy/" className="text-red-500 hover:underline">
+              privacy policy
+            </a>.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">What are my opt-out rights?</h2>
+          <h2 className="text-lg font-semibold">How can I manage or delete my data?</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network.
+            You can edit or delete individual records and vehicles in Curb, or use Settings → Data → Delete All Vehicles to remove your garage and its associated records. If iCloud sync is active, deletions are intended to sync to your other connected devices. Curb keeps your garage records so your history remains available until you choose to delete them. You can export a backup from Settings → Data, and you can manage Curb’s iCloud access in your Apple Account settings. Uninstalling the app alone does not necessarily delete data already stored in iCloud. Copies you export or save separately are yours to manage. If you have questions about removing data, contact support@carsonjs.me.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">Children</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            The Application is not used to knowingly solicit data from or market to children under the age of 13.
+            Curb is not directed at children under the age of 13.
           </p>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
             The Service Provider does not knowingly collect personally identifiable information from children. The Service Provider encourages all children to never submit any personally identifiable information through the Application and/or Services. Parents and legal guardians are encouraged to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide personally identifiable information through the Application and/or Services without their permission. If you have reason to believe that a child has provided personally identifiable information to the Service Provider, please contact us at{" "}
@@ -92,7 +98,7 @@ export default function Privacy() {
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">Security</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            The Service Provider is concerned about safeguarding the confidentiality of your information. However, since the Application does not transmit any of your data to any server or third party, there is no risk of your data being accessed by unauthorized individuals.
+            Curb uses Apple platform storage and iCloud protections for your garage data. No storage or transmission method can guarantee absolute security. Protect your device and Apple Account, and store any exported backups securely.
           </p>
         </div>
 
@@ -113,7 +119,7 @@ export default function Privacy() {
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">Contact Us</h2>
           <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at{" "}
+            If you contact Curb for support, any information you choose to send, including your email address and message, is used to respond to your request. You can contact us with privacy questions or to request deletion of information you have sent for support at{" "}
             <a href="mailto:support@carsonjs.me" className="text-red-500 hover:underline">
               support@carsonjs.me
             </a>.

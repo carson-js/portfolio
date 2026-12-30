@@ -33,6 +33,30 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     description: "Importing history, iCloud sync, and backing up your garage.",
     items: [
       {
+        id: "supported-import-formats",
+        question: "What apps can I bring my data from?",
+        summary:
+          "Curb currently supports importing Curb JSON backups and text exports from Car Care. Direct importing from other vehicle tracking apps is not supported yet.",
+        note: "Want to bring your history over from another app? Email support@carsonjs.me with the name of the app to request import support for a future update.",
+        links: [
+          {
+            label: "Request import support",
+            href: `mailto:${CURB_SUPPORT_EMAIL}?subject=Import%20Support%20Request`,
+          },
+        ],
+        keywords: [
+          "import",
+          "migration",
+          "other apps",
+          "supported formats",
+          "csv",
+          "json",
+          "car care",
+          "backup",
+          "feature request",
+        ],
+      },
+      {
         id: "import-car-care",
         question: "How do I import records from Car Care?",
         summary:

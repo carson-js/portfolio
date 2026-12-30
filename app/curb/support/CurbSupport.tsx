@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./curb-support.module.css";
+import ArrowUpRight from "../ArrowUpRight";
 import {
   CURB_APP_STORE_URL,
   CURB_SUPPORT_EMAIL,
@@ -235,7 +236,7 @@ export default function CurbSupport() {
           rel="noopener noreferrer"
           className={styles.navDownload}
         >
-          Get Curb <span aria-hidden="true">↗</span>
+          Get Curb <ArrowUpRight />
         </a>
       </nav>
 
@@ -386,7 +387,7 @@ export default function CurbSupport() {
                 href={`mailto:${CURB_SUPPORT_EMAIL}?subject=Curb%203.0%20Support`}
                 className={styles.primary}
               >
-                Email Support <span aria-hidden="true">↗</span>
+                Email Support <ArrowUpRight />
               </a>
             </div>
           </section>
@@ -490,7 +491,7 @@ export default function CurbSupport() {
                                     className={styles.answerLink}
                                   >
                                     {link.label}{" "}
-                                    <span aria-hidden="true">↗</span>
+                                    <ArrowUpRight />
                                   </a>
                                 ) : link.href.startsWith("mailto:") ? (
                                   <a
@@ -499,7 +500,7 @@ export default function CurbSupport() {
                                     className={styles.answerLink}
                                   >
                                     {link.label}{" "}
-                                    <span aria-hidden="true">↗</span>
+                                    <ArrowUpRight />
                                   </a>
                                 ) : (
                                   <Link
@@ -508,7 +509,7 @@ export default function CurbSupport() {
                                     className={styles.answerLink}
                                   >
                                     {link.label}{" "}
-                                    <span aria-hidden="true">↗</span>
+                                    <ArrowUpRight />
                                   </Link>
                                 )
                               )}
@@ -547,7 +548,7 @@ export default function CurbSupport() {
                 href={`mailto:${CURB_SUPPORT_EMAIL}?subject=Curb%203.0%20Support`}
                 className={styles.primary}
               >
-                Email {CURB_SUPPORT_EMAIL} <span aria-hidden="true">↗</span>
+                Email {CURB_SUPPORT_EMAIL} <ArrowUpRight />
               </a>
               <a
                 href={CURB_APP_STORE_URL}
@@ -555,11 +556,11 @@ export default function CurbSupport() {
                 rel="noopener noreferrer"
                 className={styles.secondaryBtn}
               >
-                App Store <span aria-hidden="true">↗</span>
+                App Store <ArrowUpRight />
               </a>
             </div>
             <div className={styles.resourceLinks}>
-              <Link href="/curb/privacy">Privacy Policy ↗</Link>
+              <Link href="/curb/privacy">Privacy Policy <ArrowUpRight /></Link>
               <Link href="/curb">Back to Curb Overview</Link>
             </div>
           </div>
@@ -614,9 +615,9 @@ export default function CurbSupport() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            App Store ↗
+            App Store <ArrowUpRight />
           </a>
-          <a href={`mailto:${CURB_SUPPORT_EMAIL}`}>Get in touch ↗</a>
+          <a href={`mailto:${CURB_SUPPORT_EMAIL}`}>Get in touch <ArrowUpRight /></a>
         </div>
       </footer>
     </main>

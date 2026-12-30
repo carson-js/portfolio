@@ -7,6 +7,7 @@ import heroMultiplatformLight from "@/public/screenshots/hero-multiplatform-ligh
 import styles from "./curb-preview.module.css";
 import Screenshot from "./PhoneScreenshot";
 import ThemeShowcase from "./ThemeShowcase";
+import ArrowUpRight from "./ArrowUpRight";
 
 const heroMultiplatform = {
   light: heroMultiplatformLight,
@@ -15,10 +16,10 @@ const heroMultiplatform = {
 
 const store = "https://apps.apple.com/us/app/curb-your-garage-digitized/id6763365112";
 const chapters = [
-  { label: "The overview", title: "A home for every mile.", text: "From your daily driver to your weekend favorite. Keep vehicle details, running costs, and maintenance together, in one place.", image: "02-vehicle-overview", alt: "Curb vehicle overview with vehicle details and maintenance information" },
-  { label: "The details", title: "Get to know every mile.", text: "See how your vehicle’s efficiency changes over time. Explore your fuel and charging history to understand how it’s performing.", image: "03-efficiency", alt: "Curb efficiency statistics and trend chart" },
-  { label: "The history", title: "Less searching. More knowing.", text: "A month or a year ago—it’s all within reach. Browse your history by month or search for the entry you need.", image: "05-fuel-history", alt: "Curb fuel history organized by month" },
-  { label: "What’s next", title: "Stay one turn ahead.", text: "An oil change. A tire rotation. One less thing to remember. Set maintenance reminders by date or mileage and let Curb keep watch.", image: "08-reminder-detail", alt: "Curb oil change reminder with date and mileage schedule" },
+  { label: "The overview", title: "Everything at a glance.", text: "From your daily driver to your weekend favorite. Keep vehicle details, running costs, and maintenance together, in one place.", image: "02-vehicle-overview", alt: "Curb vehicle overview with vehicle details and maintenance information" },
+  { label: "The details", title: "Make every mile count.", text: "See how your vehicle’s efficiency changes over time. Explore your fuel and charging history to understand how it’s performing.", image: "03-efficiency", alt: "Curb efficiency statistics and trend chart" },
+  { label: "The history", title: "Your journey, on the map.", text: "A month or a year ago—it’s all within reach. Browse your history by month or search for the entry you need.", image: "05-fuel-history", alt: "Curb fuel history organized by month" },
+  { label: "What’s next", title: "Stay ahead of maintenance.", text: "An oil change. A tire rotation. One less thing to remember. Set maintenance reminders by date or mileage and let Curb keep watch.", image: "08-reminder-detail", alt: "Curb oil change reminder with date and mileage schedule" },
 ];
 
 
@@ -76,14 +77,14 @@ export default function CurbPreview() {
       <nav className={styles.nav} aria-label="Curb navigation">
         <a href="/curb" className={styles.brand}><Image src={`/curb-icon-${mode}.png`} alt="" width={34} height={34} />curb</a>
         <div className={styles.navLinks}><a href="#features">Explore Curb</a><a href="/curb/support">Support</a><a href="/curb/privacy">Privacy</a></div>
-        <a href={store} target="_blank" rel="noopener noreferrer" className={styles.navDownload}>Get Curb <span aria-hidden="true">↗</span></a>
+        <a href={store} target="_blank" rel="noopener noreferrer" className={styles.navDownload}>Get Curb <ArrowUpRight /></a>
       </nav>
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <h1>Your car.<br />Your story.<br /><em>Your Curb.</em></h1>
+          <h1>Your garage,<br /><em>digitized.</em></h1>
           <p className={styles.heroDescription}>A little more clarity for the road ahead. Track maintenance, fuel, and everything that makes your garage yours.</p>
-          <div className={styles.heroActions}><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Download Curb <span aria-hidden="true">↗</span></a></div>
+          <div className={styles.heroActions}><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Download Curb <ArrowUpRight /></a></div>
           <p className={styles.platforms}>iPhone · iPad · Mac · Apple Watch</p>
         </div>
         <div className={styles.heroVisual}>
@@ -110,8 +111,8 @@ export default function CurbPreview() {
 
       <section className={styles.everywhere}><div><h2>One garage.<br /><em>Everywhere you are.</em></h2><p>Native on iPhone, iPad, Mac, and Apple Watch. Your garage stays in sync through your own iCloud account.</p></div><Image src={heroMultiplatform[mode]} alt="Curb on iPhone, iPad, Mac, and Apple Watch" sizes="(max-width: 700px) 90vw, 65vw" /></section>
       <ThemeShowcase mode={mode} />
-      <section className={styles.closing}><h2>Your garage.<br /><em>Your business.</em></h2><p>No ads. No tracking. Your data syncs through your personal iCloud account. A useful app, with your privacy built in.</p><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Find your Curb <span aria-hidden="true">↗</span></a><div className={styles.closingLinks}><a href="/curb/support" className={styles.privacyLink}>Support ↗</a><a href="/curb/privacy" className={styles.privacyLink}>Read our privacy policy ↗</a></div></section>
-      <footer className={styles.footer}><a href="/">© 2026 Carson Smith</a><div className={styles.footerLinks}><a href="/curb/support">Support</a><a href="/curb/privacy">Privacy</a><a href="mailto:support@carsonjs.me">Get in touch ↗</a></div></footer>
+      <section className={styles.closing}><h2>Your garage.<br /><em>Your business.</em></h2><p>No ads. No tracking. Your data syncs through your personal iCloud account. A useful app, with your privacy built in.</p><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Find your Curb <ArrowUpRight /></a><div className={styles.closingLinks}><a href="/curb/support" className={styles.privacyLink}>Support <ArrowUpRight /></a><a href="/curb/privacy" className={styles.privacyLink}>Read our privacy policy <ArrowUpRight /></a></div></section>
+      <footer className={styles.footer}><a href="/">© 2026 Carson Smith</a><div className={styles.footerLinks}><a href="/curb/support">Support</a><a href="/curb/privacy">Privacy</a><a href="mailto:support@carsonjs.me">Get in touch <ArrowUpRight /></a></div></footer>
       <details className={styles.credits}><summary>Screenshot photo credits</summary><a href="https://unsplash.com/photos/silver-mercedes-benz-coupe-on-road-during-daytime-dlqYkIlDa3k">Porsche — Martin Katler</a><a href="https://unsplash.com/photos/a-blue-and-white-motorcycle-parked-in-a-parking-lot-hrW7-73lL0Y">Suzuki — Faiz</a><a href="https://unsplash.com/photos/a-tesla-electric-car-charging-at-a-charging-station-W8IvFdsKsl8">Tesla — Bram Van Oost</a></details>
 
 

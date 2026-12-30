@@ -251,6 +251,8 @@ export default function CurbSupport() {
           <p className={styles.heroLead}>
             Step-by-step answers for getting started, tracking your vehicles,
             and using Curb across iPhone, iPad, Mac, and Apple Watch.
+            <br /><br />
+            <strong>Version note:</strong> Some instructions on this page apply to the upcoming Curb 3.0 update and may differ from version 2.0.1, currently on the App Store.
           </p>
 
           <div className={styles.searchWrap} role="search">

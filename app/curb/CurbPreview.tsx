@@ -82,6 +82,7 @@ export default function CurbPreview() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
+          <span className={styles.releaseBadge}>Curb 3.0 · Coming soon</span>
           <h1>Your garage,<br /><em>digitized.</em></h1>
           <p className={styles.heroDescription}>A little more clarity for the road ahead. Track maintenance, fuel, and everything that makes your garage yours.</p>
           <div className={styles.heroActions}><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Download Curb <ArrowUpRight /></a></div>

@@ -1,5 +1,7 @@
 "use client";
 
+import CopyrightYear from "@/app/components/CopyrightYear";
+
 import Typewriter from "typewriter-effect";
 import { useState } from "react";
 import Image from "next/image";
@@ -802,7 +804,7 @@ export default function Home() {
               color: "var(--text-muted)",
             }}
           >
-            © 2026 Carson Smith. Built in San Jose, California.
+            © <CopyrightYear /> Carson Smith. Built in San Jose, California.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
             <a 

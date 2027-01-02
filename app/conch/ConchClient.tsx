@@ -1,5 +1,7 @@
 "use client"
 
+import CopyrightYear from "@/app/components/CopyrightYear";
+
 import Image from "next/image";
 import { useState } from "react";
 
@@ -351,7 +353,7 @@ export default function ConchClient() {
               color: "var(--text-muted)",
             }}
           >
-            © 2026 Carson Smith. Built in San Jose, California.
+            © <CopyrightYear /> Carson Smith. Built in San Jose, California.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
             <a

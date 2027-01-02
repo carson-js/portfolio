@@ -1,5 +1,7 @@
 "use client";
 
+import CopyrightYear from "@/app/components/CopyrightYear";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -608,7 +610,7 @@ export default function CurbSupport() {
       </section>
 
       <footer className={styles.footer}>
-        <Link href="/">© 2026 Carson Smith</Link>
+        <Link href="/">© <CopyrightYear /> Carson Smith</Link>
         <div className={styles.footerLinks}>
           <Link href="/curb">Overview</Link>
           <Link href="/curb/privacy">Privacy</Link>

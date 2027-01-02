@@ -1,5 +1,7 @@
 "use client";
 
+import CopyrightYear from "@/app/components/CopyrightYear";
+
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import heroMultiplatformDark from "@/public/screenshots/hero-multiplatform-dark.png";
@@ -113,7 +115,7 @@ export default function CurbPreview() {
       <section className={styles.everywhere}><div><h2>One garage.<br /><em>Everywhere you are.</em></h2><p>Native on iPhone, iPad, Mac, and Apple Watch. Your garage stays in sync through your own iCloud account.</p></div><Image src={heroMultiplatform[mode]} alt="Curb on iPhone, iPad, Mac, and Apple Watch" sizes="(max-width: 700px) 90vw, 65vw" /></section>
       <ThemeShowcase mode={mode} />
       <section className={styles.closing}><h2>Your garage.<br /><em>Your business.</em></h2><p>No ads. No tracking. Your data syncs through your personal iCloud account. A useful app, with your privacy built in.</p><a href={store} target="_blank" rel="noopener noreferrer" className={styles.primary}>Find your Curb <ArrowUpRight /></a><div className={styles.closingLinks}><a href="/curb/support" className={styles.privacyLink}>Support <ArrowUpRight /></a><a href="/curb/privacy" className={styles.privacyLink}>Read our privacy policy <ArrowUpRight /></a></div></section>
-      <footer className={styles.footer}><a href="/">© 2026 Carson Smith</a><div className={styles.footerLinks}><a href="/curb/support">Support</a><a href="/curb/privacy">Privacy</a><a href="mailto:support@carsonjs.me">Get in touch <ArrowUpRight /></a></div></footer>
+      <footer className={styles.footer}><a href="/">© <CopyrightYear /> Carson Smith</a><div className={styles.footerLinks}><a href="/curb/support">Support</a><a href="/curb/privacy">Privacy</a><a href="mailto:support@carsonjs.me">Get in touch <ArrowUpRight /></a></div></footer>
       <details className={styles.credits}><summary>Screenshot photo credits</summary><a href="https://unsplash.com/photos/silver-mercedes-benz-coupe-on-road-during-daytime-dlqYkIlDa3k">Porsche — Martin Katler</a><a href="https://unsplash.com/photos/a-blue-and-white-motorcycle-parked-in-a-parking-lot-hrW7-73lL0Y">Suzuki — Faiz</a><a href="https://unsplash.com/photos/a-tesla-electric-car-charging-at-a-charging-station-W8IvFdsKsl8">Tesla — Bram Van Oost</a></details>
 
 
